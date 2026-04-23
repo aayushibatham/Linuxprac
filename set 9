@@ -1,0 +1,67 @@
+command line arguments
+#!/bin/bash
+
+echo "===== COMMAND LINE ARGUMENT DEMO ====="
+
+# i. Positional Parameters
+echo "First argument: $1"
+echo "Second argument: $2"
+
+# iv. Special variables
+echo "Total number of arguments ($#): $#"
+echo "All arguments using \$*: $*"
+echo "All arguments using \$@: $@"
+echo "Process ID ($$): $$"
+
+# ii. Using Flags (example: -n for name, -a for age)
+while getopts "n:a:" opt
+do
+    case $opt in
+        n) name=$OPTARG ;;
+        a) age=$OPTARG ;;
+        ?) echo "Invalid option" ;;
+    esac
+done
+
+echo "Name (flag -n): $name"
+echo "Age (flag -a): $age"
+
+# iii. Loop using $@
+echo "Looping through arguments using \$@:"
+for arg in "$@"
+do
+    echo "Argument: $arg"
+done
+
+# iv. Exit status example
+ls > /dev/null
+echo "Exit status of last command ($?): $!"
+
+echo "===== END ====="
+
+vowel, consonant
+
+#!/bin/bash
+
+echo "Enter a single character:"
+read ch
+
+case $ch in
+
+    [aeiouAEIOU])
+        echo "It is a Vowel"
+        ;;
+
+    [a-zA-Z])
+        echo "It is a Consonant"
+        ;;
+
+    [0-9])
+        echo "It is a Digit"
+        ;;
+
+    *)
+        echo "It is a Special Character"
+        ;;
+
+esac
