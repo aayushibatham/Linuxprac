@@ -1,0 +1,66 @@
+string operands
+#!/bin/bash
+
+echo "Enter first string:"
+read str1
+
+echo "Enter second string:"
+read str2
+
+# 1. Check if string is non-zero length
+if [ -n "$str1" ]
+then
+    echo "String 1 is NOT empty"
+else
+    echo "String 1 is empty"
+fi
+
+# 2. Check if string is zero length
+if [ -z "$str1" ]
+then
+    echo "String 1 is empty"
+else
+    echo "String 1 is NOT empty"
+fi
+
+# 3. Check if two strings are equal
+if [ "$str1" = "$str2" ]
+then
+    echo "Strings are equal"
+else
+    echo "Strings are not equal"
+fi
+
+# 4. Check if two strings are not equal
+if [ "$str1" != "$str2" ]
+then
+    echo "Strings are not equal"
+else
+    echo "Strings are equal"
+fi
+
+# 5. Check if string is not empty (again)
+if [ -n "$str1" ]
+then
+    echo "String 1 has some value"
+else
+    echo "String 1 is empty"
+fi
+
+factorial of all number using loop
+#!/bin/bash
+
+echo "Enter a number:"
+read n
+
+for (( i=1; i<=n; i++ ))
+do
+    fact=1
+
+    for (( j=1; j<=i; j++ ))
+    do
+        fact=$((fact * j))
+    done
+
+    echo "Factorial of $i is $fact"
+done
