@@ -1,0 +1,50 @@
+word count command
+#!/bin/bash
+
+echo "Enter file name:"
+read file
+
+if [ ! -f "$file" ]; then
+    echo "File does not exist!"
+    exit 1
+fi
+
+echo "===== WC COMMAND OPERATIONS ====="
+
+echo "A. Lines, Words, Characters:"
+wc "$file"
+
+echo "B. Number of Lines:"
+wc -l "$file"
+
+echo "C. Number of Words:"
+wc -w "$file"
+
+echo "D. Number of Characters:"
+wc -m "$file"
+
+echo "E. Number of Bytes:"
+wc -c "$file"
+
+echo "F. Length of Longest Line:"
+wc -L "$file"
+
+echo "===== END ====="
+
+palindrome
+
+#!/bin/bash
+
+echo "Enter a string:"
+read str
+
+# Reverse the string
+revstr=$(echo "$str" | rev)
+
+# Compare original and reversed
+if [ "$str" = "$revstr" ]
+then
+    echo "The string is a Palindrome"
+else
+    echo "The string is NOT a Palindrome"
+fi
