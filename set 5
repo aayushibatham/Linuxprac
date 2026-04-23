@@ -1,0 +1,47 @@
+string op
+#!/bin/bash
+
+echo "Enter a string:"
+read str
+
+# Length of string
+len=${#str}
+echo "Length: $len"
+
+# Find and Replace
+echo "Enter word to find:"
+read find
+echo "Enter word to replace with:"
+read replace
+
+newstr=${str//$find/$replace}
+echo "After replacement: $newstr"
+
+# Concatenate
+echo "Enter another string:"
+read str2
+
+concat=$str$str2
+echo "Concatenated string: $concat"
+
+# Reverse string
+revstr=$(echo $str | rev)
+echo "Reversed string: $revstr"
+
+max of three
+#!/bin/bash
+
+echo "Enter three numbers:"
+read a b c
+
+if [ $a -ge $b ] && [ $a -ge $c ]
+then
+    max=$a
+elif [ $b -ge $a ] && [ $b -ge $c ]
+then
+    max=$b
+else
+    max=$c
+fi
+
+echo "Maximum number is: $max"
