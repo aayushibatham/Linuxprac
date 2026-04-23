@@ -1,0 +1,28 @@
+environment variables
+#!/bin/bash
+
+echo "SHELL        : $SHELL"
+echo "USER         : $USER"
+echo "PWD          : $PWD"
+echo "PATH         : $PATH"
+echo "LANG         : $LANG"
+echo "HOME         : $HOME"
+echo "BASH_VERSION : $BASH_VERSION"
+echo "BASH_VERSINFO: ${BASH_VERSINFO[@]}"
+echo "HOSTNAME     : $HOSTNAME"
+echo "UID          : $UID"
+
+factorial
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+fact=1
+
+for (( i=1; i<=num; i++ ))
+do
+    fact=$((fact * i))
+done
+
+echo "Factorial of $num is: $fact"
