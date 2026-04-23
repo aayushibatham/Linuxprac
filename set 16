@@ -1,0 +1,91 @@
+Shell Script: System Information Dashboard
+
+#!/bin/bash
+
+echo "========= SYSTEM INFORMATION ========="
+
+# 1. Network details
+echo "IP Address:"
+hostname -I
+
+echo "Subnet Mask:"
+ip -o -f inet addr show | awk '{print $4}'
+
+echo "Default Gateway:"
+ip route | grep default | awk '{print $3}'
+
+echo "DNS Server:"
+grep nameserver /etc/resolv.conf
+
+echo "-------------------------------------"
+
+# 2. Number of logged-in users
+echo "Number of Logged-in Users:"
+who | wc -l
+
+echo "-------------------------------------"
+
+# 3. Operating System Information
+echo "Operating System Info:"
+uname -a
+
+echo "-------------------------------------"
+
+# 4. Memory usage
+echo "Memory Usage:"
+free -h
+
+echo "-------------------------------------"
+
+# 5. Disk usage
+echo "Disk Usage:"
+df -h
+
+echo "-------------------------------------"
+
+# 6. Network Information
+echo "Detailed Network Info:"
+ip a
+
+echo "-------------------------------------"
+
+# 7. System Architecture
+echo "System Architecture:"
+uname -m
+
+echo "====================================="
+
+Write shell script to display 4x4 matrix and read data from user from keyboard.
+Use for Loop
+
+#!/bin/bash
+
+echo "Enter elements for 4x4 matrix:"
+
+# Declare array
+declare -a matrix
+
+# Input using nested loops
+k=0
+for (( i=0; i<4; i++ ))
+do
+    for (( j=0; j<4; j++ ))
+    do
+        echo -n "Enter element [$i][$j]: "
+        read matrix[k]
+        k=$((k + 1))
+    done
+done
+
+# Display matrix
+echo "4x4 Matrix is:"
+k=0
+for (( i=0; i<4; i++ ))
+do
+    for (( j=0; j<4; j++ ))
+    do
+        echo -n "${matrix[k]} "
+        k=$((k + 1))
+    done
+    echo
+done
