@@ -1,0 +1,51 @@
+#!/bin/bash
+
+echo "Deleting all .log files in /var/log..."
+
+sudo rm -f /var/log/*.log
+
+echo "Log files deleted."
+#!/bin/bash
+
+if [ "$EUID" -eq 0 ]
+then
+    echo "User is root"
+else
+    echo "User is not root"
+fi
+#!/bin/bash
+
+echo "Enter directory path:"
+read dir
+
+files=$(find "$dir" -type f | wc -l)
+dirs=$(find "$dir" -type d | wc -l)
+
+echo "Number of files: $files"
+echo "Number of directories: $dirs"
+#!/bin/bash
+
+echo "Enter directory name:"
+read dirname
+
+mkdir -p $dirname
+
+echo "Directory created successfully"
+
+Find maximum of three numbers
+#!/bin/bash
+
+echo "Enter three numbers:"
+read a b c
+
+if [ $a -ge $b ] && [ $a -ge $c ]
+then
+    max=$a
+elif [ $b -ge $a ] && [ $b -ge $c ]
+then
+    max=$b
+else
+    max=$c
+fi
+
+echo "Maximum number is: $max"
