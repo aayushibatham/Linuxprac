@@ -60,3 +60,6 @@ do
 done
 
 echo "Factorial of $n is $fact"
+
+Configuration of NFS File server and transfer files to a windows client.
+
