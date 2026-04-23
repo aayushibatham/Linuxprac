@@ -1,0 +1,59 @@
+string op
+#!/bin/bash
+
+# Input strings
+echo "Enter first string:"
+read str1
+
+echo "Enter second string:"
+read str2
+
+# 1. Display String Length
+len=${#str1}
+echo "Length of first string: $len"
+
+# 2. Find and Replace String
+echo "Enter substring to find:"
+read find
+
+echo "Enter substring to replace with:"
+read replace
+
+newstr=${str1//$find/$replace}
+echo "String after replacement: $newstr"
+
+# 3. Concatenate Strings
+concat="$str1$str2"
+echo "Concatenated string: $concat"
+
+# 4. Check both strings are same or different
+if [ "$str1" = "$str2" ]; then
+    echo "Both strings are SAME"
+else
+    echo "Both strings are DIFFERENT"
+fi
+
+# 5. Reverse the string
+rev=""
+for (( i=${#str1}-1; i>=0; i-- ))
+do
+    rev="$rev${str1:$i:1}"
+done
+echo "Reversed string: $rev"
+
+reverse 5 digit number
+#!/bin/bash
+
+echo "Enter a 5-digit number:"
+read num
+
+rev=0
+
+while [ $num -gt 0 ]
+do
+    rem=$((num % 10))
+    rev=$((rev * 10 + rem))
+    num=$((num / 10))
+done
+
+echo "Reversed number: $rev"
