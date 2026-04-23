@@ -1,0 +1,103 @@
+sort command
+#!/bin/bash
+
+echo "===== SORT COMMAND DEMO ====="
+
+# Create sample file
+cat > data.txt << EOF
+  apple
+Banana
+grape
+10
+2
+Jan
+Feb
+apple
+EOF
+
+echo "Original File:"
+cat data.txt
+echo "----------------------"
+
+# sort -b (ignore leading blanks)
+echo "sort -b (ignore leading spaces):"
+sort -b data.txt
+echo "----------------------"
+
+# sort -r (reverse order)
+echo "sort -r (reverse order):"
+sort -r data.txt
+echo "----------------------"
+
+# sort -n (numeric sort)
+echo "sort -n (numeric sort):"
+sort -n data.txt
+echo "----------------------"
+
+# sort -M (month sort)
+echo "sort -M (month sort):"
+sort -M data.txt
+echo "----------------------"
+
+# sort -u (unique values)
+echo "sort -u (remove duplicates):"
+sort -u data.txt
+echo "----------------------"
+
+# sort -o (output to file)
+echo "sort -o (output to file sorted.txt):"
+sort data.txt -o sorted.txt
+cat sorted.txt
+echo "----------------------"
+
+# sort -k (sort by field)
+echo "Creating file with fields:"
+cat > marks.txt << EOF
+Aayushi 85
+Rahul 90
+Neha 78
+EOF
+
+echo "sort -k2 (sort by second column):"
+sort -k2 marks.txt
+echo "----------------------"
+
+# sort -t (use delimiter)
+echo "Using delimiter ':'"
+cat > emp.txt << EOF
+A:3000
+B:2000
+C:4000
+EOF
+
+echo "sort -t ':' -k2 (sort by salary):"
+sort -t ':' -k2 emp.txt
+echo "----------------------"
+
+echo "===== END ====="
+
+vowel consonant
+#!/bin/bash
+
+echo "Enter a single character:"
+read ch
+
+case $ch in
+
+    [aeiouAEIOU])
+        echo "It is a Vowel"
+        ;;
+
+    [a-zA-Z])
+        echo "It is a Consonant"
+        ;;
+
+    [0-9])
+        echo "It is a Digit"
+        ;;
+
+    *)
+        echo "It is a Special Character"
+        ;;
+
+esac
