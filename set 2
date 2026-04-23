@@ -1,0 +1,66 @@
+#!/bin/bash
+
+echo "Enter username:"
+read username
+
+# Create user
+sudo useradd -m $username
+
+# Set password
+sudo passwd $username
+
+echo "User $username created successfully"
+#!/bin/bash
+
+echo "Last login details of all users:"
+last
+
+echo "Last login of current user:"
+last -n 1 $USER
+#!/bin/bash
+
+echo "Updating package list..."
+sudo apt update
+
+echo "Upgrading system..."
+sudo apt upgrade -y
+
+echo "Removing unnecessary packages..."
+sudo apt autoremove -y
+
+echo "Cleaning package cache..."
+sudo apt clean
+
+echo "System update and cleanup completed!"
+
+
+string operations
+
+#!/bin/bash
+
+echo "Enter a string:"
+read str
+
+# 1. Find Length of String
+length=${#str}
+echo "Length of string: $length"
+
+# 2. Find and Replace String
+echo "Enter word to find:"
+read find
+echo "Enter word to replace with:"
+read replace
+
+newstr=${str//$find/$replace}
+echo "String after replacement: $newstr"
+
+# 3. Concatenate String
+echo "Enter another string to concatenate:"
+read str2
+
+concat=$str$str2
+echo "Concatenated string: $concat"
+
+# 4. Reverse String
+revstr=$(echo $str | rev)
+echo "Reversed string: $revstr"
