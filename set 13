@@ -1,0 +1,71 @@
+#!/bin/bash
+
+echo "===== SYSTEM INFORMATION ====="
+
+# 1. IP Address, Subnet Mask, Gateway, DNS
+echo "IP Address:"
+hostname -I
+
+echo "Subnet Mask:"
+ip addr | grep "inet " | awk '{print $2}'
+
+echo "Gateway:"
+ip route | grep default
+
+echo "DNS:"
+cat /etc/resolv.conf | grep nameserver
+
+echo "-----------------------------"
+
+# 2. Number of Logged-in Users
+echo "Logged-in Users:"
+who | wc -l
+
+echo "-----------------------------"
+
+# 3. Operating System Information
+echo "Operating System Info:"
+uname -a
+
+echo "-----------------------------"
+
+# 4. System Memory Usage
+echo "Memory Usage:"
+free -h
+
+echo "-----------------------------"
+
+# 5. Disk Usage
+echo "Disk Usage:"
+df -h
+
+echo "-----------------------------"
+
+# 6. Network Information
+echo "Network Information:"
+ip a
+
+echo "-----------------------------"
+
+# 7. System Architecture
+echo "System Architecture:"
+uname -m
+
+echo "===== END ====="
+
+5 digit reverse
+#!/bin/bash
+
+echo "Enter a 5-digit number:"
+read num
+
+rev=0
+
+while [ $num -gt 0 ]
+do
+    digit=$((num % 10))      # get last digit
+    rev=$((rev * 10 + digit)) # build reversed number
+    num=$((num / 10))        # remove last digit
+done
+
+echo "Reversed number is: $rev"
