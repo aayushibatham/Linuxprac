@@ -1,0 +1,63 @@
+command line arguments
+#!/bin/bash
+
+echo "===== COMMAND LINE ARGUMENT DEMO ====="
+
+# i. Positional Parameters
+echo "First argument: $1"
+echo "Second argument: $2"
+
+# iv. Special Variables
+echo "Total number of arguments (\$#): $#"
+echo "All arguments using \$*: $*"
+echo "All arguments using \$@: $@"
+echo "Process ID (\$\$): $$"
+
+# ii. Using Flags (getopts)
+while getopts "n:a:" opt
+do
+    case $opt in
+        n) name=$OPTARG ;;
+        a) age=$OPTARG ;;
+        ?) echo "Invalid option" ;;
+    esac
+done
+
+echo "Name (flag -n): $name"
+echo "Age (flag -a): $age"
+
+# iii. Loop using $@
+echo "Looping through arguments using \$@:"
+for arg in "$@"
+do
+    echo "Argument: $arg"
+done
+
+# iv. Exit status ($?)
+ls > /dev/null
+echo "Exit status of last command (\$?): $?"
+
+# iv. Background process ID ($!)
+sleep 5 &
+echo "Last background process ID (\$!): $!"
+
+echo "===== END ====="
+
+Write script to find sum of cube of 5 digit number
+
+#!/bin/bash
+
+echo "Enter a 5-digit number:"
+read num
+
+sum=0
+
+while [ $num -gt 0 ]
+do
+    digit=$((num % 10))           # extract last digit
+    cube=$((digit * digit * digit)) # cube of digit
+    sum=$((sum + cube))           # add to sum
+    num=$((num / 10))             # remove last digit
+done
+
+echo "Sum of cubes of digits is: $sum"
