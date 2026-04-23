@@ -1,0 +1,44 @@
+display environment variables
+#!/bin/bash
+
+echo "===== SYSTEM INFORMATION ====="
+
+echo "User: $USER"
+echo "User ID (UID): $UID"
+
+echo "Shell: $SHELL"
+echo "Current Directory (PWD): $PWD"
+echo "Home Directory: $HOME"
+
+echo "Path: $PATH"
+
+echo "Language: $LANG"
+
+echo "Bash Version: $BASH_VERSION"
+echo "Bash Version Info: ${BASH_VERSINFO[@]}"
+
+echo "Hostname: $HOSTNAME"
+
+echo "===== END ====="
+
+fibonacci
+#!/bin/bash
+
+echo "Enter the limit (number of terms):"
+read n
+
+a=0
+b=1
+
+echo "Fibonacci Series:"
+
+for (( i=1; i<=n; i++ ))
+do
+    echo -n "$a "
+
+    temp=$((a + b))
+    a=$b
+    b=$temp
+done
+
+echo
