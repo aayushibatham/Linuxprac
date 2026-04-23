@@ -1,0 +1,64 @@
+string op
+#!/bin/bash
+
+echo "Enter first string:"
+read str1
+
+# Length of string
+len=${#str1}
+echo "Length of string: $len"
+
+# Find and Replace
+echo "Enter word to find:"
+read find
+echo "Enter word to replace with:"
+read replace
+
+newstr=${str1//$find/$replace}
+echo "After replacement: $newstr"
+
+# Concatenate
+echo "Enter second string:"
+read str2
+
+concat=$str1$str2
+echo "Concatenated string: $concat"
+
+# Compare strings
+if [ "$str1" = "$str2" ]
+then
+    echo "Both strings are SAME"
+else
+    echo "Both strings are DIFFERENT"
+fi
+
+# Reverse string
+revstr=$(echo "$str1" | rev)
+echo "Reversed string: $revstr"
+
+wc command 
+
+#!/bin/bash
+
+echo "Enter file name:"
+read file
+
+# Check if file exists
+if [ ! -f "$file" ]
+then
+    echo "File does not exist!"
+    exit 1
+fi
+
+echo "===== FILE STATISTICS ====="
+
+echo "Number of Lines:"
+wc -l "$file"
+
+echo "Number of Words:"
+wc -w "$file"
+
+echo "Number of Characters:"
+wc -m "$file"
+
+echo "==========================="
