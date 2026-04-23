@@ -1,0 +1,74 @@
+shell system config
+#!/bin/bash
+
+echo "===== SYSTEM CONFIGURATION ====="
+
+# User details
+echo "Currently Logged User:"
+whoami
+
+echo "Logname:"
+logname
+
+# Shell and directories
+echo "Current Shell:"
+echo $SHELL
+
+echo "Home Directory:"
+echo $HOME
+
+echo "Current Working Directory:"
+pwd
+
+# OS information
+echo "Operating System Type:"
+uname -o
+
+# Path
+echo "Current Path Setting:"
+echo $PATH
+
+# Logged-in users
+echo "Number of Logged-in Users:"
+who | wc -l
+
+# Memory information
+echo "Memory Information:"
+free -h
+
+# Hard disk information
+echo "Disk Structure:"
+lsblk
+
+echo "Disk Usage:"
+df -h
+
+echo "Disk Model Info:"
+lsblk -o NAME,MODEL,SIZE
+
+# Cache memory
+echo "Cache Memory:"
+lscpu | grep "Cache"
+
+# Mounted file systems
+echo "Mounted File Systems:"
+mount | head -n 10
+
+echo "===== END ====="
+
+Write shell script to Generate sum of N numbers. Read N from user and until loop
+#!/bin/bash
+
+echo "Enter a number (N):"
+read n
+
+i=1
+sum=0
+
+until [ $i -gt $n ]
+do
+    sum=$((sum + i))
+    i=$((i + 1))
+done
+
+echo "Sum of first $n numbers is: $sum"
