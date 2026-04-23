@@ -1,0 +1,64 @@
+string test
+#!/bin/bash
+
+echo "Enter first string:"
+read str1
+
+echo "Enter second string:"
+read str2
+
+# 1. Check if string operand size is non-zero
+if [ -n "$str1" ]; then
+    echo "First string is NON-ZERO length"
+else
+    echo "First string is ZERO length"
+fi
+
+# 2. Check if string operand size is zero
+if [ -z "$str1" ]; then
+    echo "First string is ZERO length"
+else
+    echo "First string is NON-ZERO length"
+fi
+
+# 3. Check if two strings are equal
+if [ "$str1" = "$str2" ]; then
+    echo "Both strings are EQUAL"
+else
+    echo "Both strings are NOT EQUAL"
+fi
+
+# 4. Check if two strings are not equal
+if [ "$str1" != "$str2" ]; then
+    echo "Strings are NOT EQUAL"
+else
+    echo "Strings are EQUAL"
+fi
+
+# 5. Check if string is not empty; if empty
+if [ -n "$str1" ]; then
+    echo "String is NOT EMPTY"
+else
+    echo "String is EMPTY"
+fi
+
+palindrome
+#!/bin/bash
+
+echo "Enter a string:"
+read str
+
+rev=""
+
+# Reverse the string
+for (( i=${#str}-1; i>=0; i-- ))
+do
+    rev="$rev${str:$i:1}"
+done
+
+# Check palindrome
+if [ "$str" = "$rev" ]; then
+    echo "The string is a PALINDROME"
+else
+    echo "The string is NOT a palindrome"
+fi
