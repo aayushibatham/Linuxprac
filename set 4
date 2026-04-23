@@ -1,0 +1,108 @@
+host name and ip address as command line
+#!/bin/bash
+
+# Check arguments
+if [ $# -ne 2 ]
+then
+    echo "Usage: $0 <IP_address> <hostname>"
+    exit 1
+fi
+
+ip=$1
+host=$2
+
+# Add entry to /etc/hosts
+echo "$ip $host" | sudo tee -a /etc/hosts > /dev/null
+
+echo "Entry added: $ip $host"
+
+#!/bin/bash
+
+echo "Enter filename:"
+read file
+
+echo "Enter word to delete:"
+read word
+
+# Remove lines containing the word
+sed -i "/$word/d" "$file"
+
+echo "Lines containing '$word' deleted."
+
+#!/bin/bash
+
+echo "Enter your name:"
+read name
+
+echo "Hello, $name!"
+
+echo "Welcome to Linux System"
+echo "Date: $(date)"
+echo "User: $(whoami)"
+echo "Current Directory: $(pwd)"
+Write Menu Drive program using Shell script to Perform Following operation like
+Addition, Subtraction , multiplication, Division, remainder
+
+#!/bin/bash
+
+echo "===== CALCULATOR MENU ====="
+
+while true
+do
+    echo "1. Addition"
+    echo "2. Subtraction"
+    echo "3. Multiplication"
+    echo "4. Division"
+    echo "5. Remainder"
+    echo "6. Exit"
+
+    echo "Enter your choice:"
+    read choice
+
+    if [ "$choice" -eq 6 ]
+    then
+        echo "Exiting..."
+        break
+    fi
+
+    echo "Enter two numbers:"
+    read a b
+
+    case $choice in
+        1)
+            result=$((a + b))
+            echo "Result: $result"
+            ;;
+        2)
+            result=$((a - b))
+            echo "Result: $result"
+            ;;
+        3)
+            result=$((a * b))
+            echo "Result: $result"
+            ;;
+        4)
+            if [ "$b" -eq 0 ]
+            then
+                echo "Error: Division by zero not allowed"
+            else
+                result=$((a / b))
+                echo "Result: $result"
+            fi
+            ;;
+        5)
+            if [ "$b" -eq 0 ]
+            then
+                echo "Error: Division by zero not allowed"
+            else
+                result=$((a % b))
+                echo "Remainder: $result"
+            fi
+            ;;
+        *)
+            echo "Invalid choice"
+            ;;
+    esac
+
+    echo "---------------------------"
+done
