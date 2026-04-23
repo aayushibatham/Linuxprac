@@ -1,0 +1,59 @@
+string op
+#!/bin/bash
+
+echo "Enter first string:"
+read str1
+
+# 1. Length of string
+len=${#str1}
+echo "Length of string: $len"
+
+# 2. Find and Replace
+echo "Enter substring to find:"
+read find
+
+echo "Enter replacement substring:"
+read replace
+
+newstr=${str1//$find/$replace}
+echo "After replacement: $newstr"
+
+# 3. Concatenate strings
+echo "Enter second string:"
+read str2
+
+concat="$str1$str2"
+echo "Concatenated string: $concat"
+
+# 4. Reverse string
+revstr=$(echo "$str1" | rev)
+echo "Reversed string: $revstr"
+
+generate prime number
+#!/bin/bash
+
+echo "Enter the limit:"
+read n
+
+echo "Prime numbers up to $n are:"
+
+for (( i=2; i<=n; i++ ))
+do
+    isPrime=1
+
+    for (( j=2; j<=i/2; j++ ))
+    do
+        if [ $((i % j)) -eq 0 ]
+        then
+            isPrime=0
+            break
+        fi
+    done
+
+    if [ $isPrime -eq 1 ]
+    then
+        echo -n "$i "
+    fi
+done
+
+echo
