@@ -1,0 +1,62 @@
+#!/bin/bash
+
+echo "===== SYSTEM CONFIGURATION ====="
+
+echo "Currently Logged User:"
+whoami
+
+echo "Logname:"
+logname
+
+echo "Current Shell:"
+echo $SHELL
+
+echo "Home Directory:"
+echo $HOME
+
+echo "Operating System Type:"
+uname -o
+
+echo "Current Path Setting:"
+echo $PATH
+
+echo "Current Working Directory:"
+pwd
+
+echo "Number of Logged-in Users:"
+who | wc -l
+
+echo "Memory Information:"
+free -h
+
+echo "Hard Disk Information (Size & Structure):"
+lsblk
+
+echo "Disk Usage:"
+df -h
+
+echo "Cache Memory:"
+lscpu | grep "Cache"
+
+echo "Disk Model Information:"
+lsblk -o NAME,MODEL,SIZE
+
+echo "Mounted File Systems:"
+mount | head -n 10
+
+echo "===== END ====="
+
+2nd one- factorial
+#!/bin/bash
+
+echo "Enter a number:"
+read n
+
+fact=1
+
+for (( i=1; i<=n; i++ ))
+do
+    fact=$((fact * i))
+done
+
+echo "Factorial of $n is $fact"
